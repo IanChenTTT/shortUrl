@@ -36,4 +36,5 @@ https://github.com/user-attachments/assets/5e80ec0f-3bd4-4c41-9308-dab30399ae0b
 Low(L) High(H) Mid(M)
 - Service diagram (M)
 - Refactor code? (L)
+- mount db outside of container, maybe migrate on host?
 
