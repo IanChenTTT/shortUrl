@@ -1,0 +1,52 @@
+# Git and CI
+.git
+.gitignore
+.github
+.gitlab-ci.yml
+
+# Secrets and local config
+**/.env
+**/.env.*
+**/*.pem
+**/*.key
+
+# Build output and binaries
+bin/
+dist/
+build/
+tmp/
+**/*.exe
+**/*.dll
+**/*.so
+**/*.dylib
+**/*.test
+
+# Coverage and profiling
+**/*.out
+**/*.prof
+coverage.*
+
+# Logs and local data
+**/*.log
+logs/
+data/
+
+# Editors and OS files
+.vscode/
+.idea/
+**/*.swp
+**/.DS_Store
+
+# Docker files
+Dockerfile*
+.dockerignore
+docker-compose*.yml
+compose*.yaml
+
+# Docs
+**/*.md
+docs/
+
+# Dev tooling
+.air.toml
+Makefile

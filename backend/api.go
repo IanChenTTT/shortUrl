@@ -404,13 +404,14 @@ func (s *server) me(w http.ResponseWriter, r *http.Request) { /* use s.db */ }
 
 func StartSeverMux(mux *http.ServeMux, db *gorm.DB) {
 	s := &server{db: db}
+	//TODO fix allot of stuff , leaking authorization, static site handling
 	mux.HandleFunc("POST /user/login", s.login)
 	mux.HandleFunc("POST /user/logout", s.logout)
 	mux.HandleFunc("POST /api/shorten", s.shorten)
 	mux.HandleFunc("GET /{code}", s.redirect)
 	mux.HandleFunc("GET /{prefix}/{code}", s.redirect)
 	mux.HandleFunc("GET /user/me", s.me)
-	fsys := dotFileHidingFileSystem{http.Dir(".")}
-	mux.Handle("GET /", middleWare(http.FileServer(fsys)))
+	//fsys := dotFileHidingFileSystem{http.Dir(".")}
+	//mux.Handle("GET /", middleWare(http.FileServer(fsys)))
 	log.Fatal(http.ListenAndServe(":"+MyEnv["PORT"], mux))
 }

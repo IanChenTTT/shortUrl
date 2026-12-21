@@ -1,0 +1,26 @@
+services:
+  caddy:
+    image: caddy:2.11.9-alpine
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    ports:
+      - "3000:80"
+#      - "443:443"
+#      - "443:443/udp"
+    volumes:
+      - $PWD/conf:/etc/caddy:ro
+      - $PWD/frontend:/srv:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - backend
+  backend:
+    build:
+      context: backend
+    env_file:
+      - ./backend/.env
+    restart: unless-stopped
+volumes:
+  caddy_data:
+  caddy_config:

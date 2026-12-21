@@ -1,5 +1,5 @@
 PORT=8080
 HOST=localhost
-DB=short
-SESSION_LIFE=6*time.Hour
-VER=test
+DBNAME=short
+SESSION_LIFE=6h #parse type: time.Duration
+BUILD=test  # not use but good for later: prod,dev,test

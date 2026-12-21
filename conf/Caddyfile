@@ -1,0 +1,23 @@
+:80 {
+	handle /api/* {
+		reverse_proxy backend:8080
+	}
+	handle /user/* {
+		reverse_proxy backend:8080
+	}
+
+	@short path_regexp ^/([a-z0-9_-]{2,20}/)?[a-km-zA-HJ-NP-Z2-9]{6}$
+	handle @short {
+		reverse_proxy backend:8080
+	}
+
+	@home path / /index.html
+	handle @home {
+        root * /srv
+		file_server
+	}
+
+	handle {
+		respond "Forbidden" 403
+	}
+}
