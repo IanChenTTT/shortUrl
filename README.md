@@ -7,6 +7,7 @@ Front end just vibe out, backend using golang mux+gorm
 1. Using Docker compose
     ```bash
     git clone https://github.com/IanChenTTT/shortUrl.git
+    cp ./backend/.test_env ./backend/.env # change your env
     docker compose up -d # detach mode 
     docker compose down #
     ```
@@ -16,6 +17,7 @@ Front end just vibe out, backend using golang mux+gorm
     ```bash
     git clone https://github.com/IanChenTTT/shortUrl.git
     cd backend
+    cp ./.test_env ./.env
     go build -o build .
     cd ..
     ./build
