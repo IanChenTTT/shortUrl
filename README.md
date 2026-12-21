@@ -6,9 +6,22 @@ Front end just vibe out, backend using golang mux+gorm
 
 1. Using Docker compose
     ```bash
-
+    git clone https://github.com/IanChenTTT/shortUrl.git
+    docker compose up -d # detach mode 
+    docker compose down #
     ```
-2. Just build(you need http file server or uncomment api.go file server)
+    - TODO right now volume is not bind mount to host machine
+
+2. Just build(you need http file server or uncomment api.go file server and change serve directory)
+    ```bash
+    git clone https://github.com/IanChenTTT/shortUrl.git
+    cd backend
+    go build -o build .
+    cd ..
+    ./build
+    cliHttpServer serve ./frontend
+    ```
+3. setting up caddy service in host and use conf
 
 ## Demo
 https://github.com/user-attachments/assets/5e80ec0f-3bd4-4c41-9308-dab30399ae0b
@@ -17,3 +30,10 @@ https://github.com/user-attachments/assets/5e80ec0f-3bd4-4c41-9308-dab30399ae0b
 ## ER
 
 ![image](./shortER.svg)
+
+## TODO
+
+Low(L) High(H) Mid(M)
+- Service diagram (M)
+- Refactor code? (L)
+
